@@ -1,0 +1,62 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+CONTRIBUTING.md
+CHANGELOG.md
+SECURITY.md
+docs/
+
+# CI/CD
+.github/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Ruby
+.bundle/
+vendor/bundle/
+
+# Rails
+log/
+tmp/
+storage/
+public/packs/
+public/packs-test/
+public/uploads/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Test
+coverage/
+spec/examples.txt
+.rspec_status
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Database
+*.sql
+*.dump
+*.sqlite3
+
+# Other
+*.log
+*.pid
+.byebug_history

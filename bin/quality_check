@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Quality check script - runs all code quality tools
+
+set -e
+
+echo "======================================"
+echo "Running Code Quality Checks"
+echo "======================================"
+echo ""
+
+# Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+FAILED=0
+
+# RuboCop
+echo "🔍 Running RuboCop..."
+if bundle exec rubocop --parallel; then
+  echo -e "${GREEN}✓ RuboCop passed${NC}"
+else
+  echo -e "${RED}✗ RuboCop failed${NC}"
+  FAILED=1
+fi
+echo ""
+
+# Brakeman
+echo "🔒 Running Brakeman (security scan)..."
+if bundle exec brakeman -A -z --no-pager; then
+  echo -e "${GREEN}✓ Brakeman passed${NC}"
+else
+  echo -e "${RED}✗ Brakeman found security issues${NC}"
+  FAILED=1
+fi
+echo ""
+
+# Bundle Audit
+echo "📦 Running Bundle Audit..."
+if bundle exec bundle-audit check --update; then
+  echo -e "${GREEN}✓ Bundle Audit passed${NC}"
+else
+  echo -e "${RED}✗ Bundle Audit found vulnerabilities${NC}"
+  FAILED=1
+fi
+echo ""
+
+# RSpec
+echo "🧪 Running RSpec tests..."
+if bundle exec rspec; then
+  echo -e "${GREEN}✓ RSpec tests passed${NC}"
+else
+  echo -e "${RED}✗ RSpec tests failed${NC}"
+  FAILED=1
+fi
+echo ""
+
+# Summary
+echo "======================================"
+if [ $FAILED -eq 0 ]; then
+  echo -e "${GREEN}✓ All quality checks passed!${NC}"
+  exit 0
+else
+  echo -e "${RED}✗ Some quality checks failed${NC}"
+  exit 1
+fi
