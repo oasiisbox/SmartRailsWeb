@@ -1,0 +1,51 @@
+---
+:concurrency: <%= ENV.fetch("SIDEKIQ_CONCURRENCY", 5) %>
+:timeout: <%= ENV.fetch("SIDEKIQ_TIMEOUT", 25) %>
+:verbose: false
+:max_retries: 3
+
+# Queues
+:queues:
+  - [critical, 5]
+  - [high, 4]
+  - [default, 3]
+  - [low, 2]
+  - [mailers, 1]
+
+# Schedules (with sidekiq-cron)
+:schedule:
+  cleanup_old_records:
+    cron: '0 2 * * *'  # Every day at 2 AM
+    class: CleanupOldRecordsJob
+    queue: low
+
+  send_daily_reports:
+    cron: '0 8 * * *'  # Every day at 8 AM
+    class: SendDailyReportsJob
+    queue: default
+
+  process_analytics:
+    cron: '*/15 * * * *'  # Every 15 minutes
+    class: ProcessAnalyticsJob
+    queue: high
+
+# Production settings
+production:
+  :concurrency: <%= ENV.fetch("SIDEKIQ_CONCURRENCY", 10) %>
+  :timeout: <%= ENV.fetch("SIDEKIQ_TIMEOUT", 30) %>
+
+# Staging settings
+staging:
+  :concurrency: <%= ENV.fetch("SIDEKIQ_CONCURRENCY", 5) %>
+  :timeout: <%= ENV.fetch("SIDEKIQ_TIMEOUT", 25) %>
+
+# Development settings
+development:
+  :concurrency: <%= ENV.fetch("SIDEKIQ_CONCURRENCY", 2) %>
+  :timeout: <%= ENV.fetch("SIDEKIQ_TIMEOUT", 25) %>
+  :verbose: true
+
+# Test settings
+test:
+  :concurrency: 1
+  :timeout: 5

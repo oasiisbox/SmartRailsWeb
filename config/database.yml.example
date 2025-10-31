@@ -1,0 +1,44 @@
+# PostgreSQL configuration
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("DATABASE_POOL", 5) %>
+  timeout: <%= ENV.fetch("DATABASE_TIMEOUT", 5000) %>
+  host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+  port: <%= ENV.fetch("DATABASE_PORT", 5432) %>
+  username: <%= ENV.fetch("DATABASE_USERNAME", "postgres") %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD", "") %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME", "smartrailsweb_development") %>
+
+  # Speed up development with more connections
+  pool: <%= ENV.fetch("DATABASE_POOL", 10) %>
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("TEST_DATABASE_NAME", "smartrailsweb_test") %>
+
+  # Use a smaller pool for tests
+  pool: <%= ENV.fetch("DATABASE_POOL", 5) %>
+
+staging:
+  <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME") %>
+  pool: <%= ENV.fetch("DATABASE_POOL", 15) %>
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME") %>
+  pool: <%= ENV.fetch("DATABASE_POOL", 20) %>
+
+  # For production, you might want to use a connection URL
+  # url: <%= ENV.fetch("DATABASE_URL") %>
+
+  # Production optimizations
+  prepared_statements: true
+  advisory_locks: true
+
+  # Connection pooling (if using PgBouncer)
+  # prepared_statements: false
